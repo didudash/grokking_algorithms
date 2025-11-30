@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = []
+py-modules = ["utils"]
+
+[project]
+name = "grokking_algorithms"
+version = "0.1.0"
+description = "Solving the excercises for Grokking Algorithms"
+requires-python = ">=3.12"
+keywords = ["python", "example"]
+
+# Runtime dependencies
+dependencies = [
+    # Add your actual dependencies here
+]
+
+# Optional dependencies (install with: pip install .[dev])
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "ruff>=0.12.1",
+    "mypy>=0.900",
+    "pre-commit>=3.0.0",
+]
+test = [
+    "pytest>=6.0",
+    "pytest-cov>=3.0",
+]
+
+# Tool configurations
+[tool.ruff]
+line-length = 79
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
